@@ -1,0 +1,234 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .btn {
+    @apply px-4 py-2 rounded-lg font-medium transition-all duration-200 flex items-center justify-center gap-2;
+  }
+
+  .btn-primary {
+    @apply bg-primary-600 text-white hover:bg-primary-700 active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply bg-gray-200 text-gray-900 hover:bg-gray-300 active:scale-95;
+  }
+
+  .btn-ghost {
+    @apply text-gray-700 hover:bg-gray-100 active:scale-95;
+  }
+
+  .btn-danger {
+    @apply bg-red-600 text-white hover:bg-red-700 active:scale-95;
+  }
+
+  .btn-sm {
+    @apply px-2 py-1 text-sm;
+  }
+
+  .input {
+    @apply w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent;
+  }
+
+  .card {
+    @apply bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden;
+  }
+
+  .card-hover {
+    @apply card hover:shadow-md transition-shadow duration-200;
+  }
+
+  .form-group {
+    @apply mb-4;
+  }
+
+  .form-label {
+    @apply block text-sm font-medium text-gray-700 mb-1;
+  }
+
+  .form-error {
+    @apply text-sm text-red-600 mt-1;
+  }
+
+  .form-help {
+    @apply text-sm text-gray-500 mt-1;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-primary {
+    @apply badge bg-primary-100 text-primary-800;
+  }
+
+  .badge-success {
+    @apply badge bg-green-100 text-green-800;
+  }
+
+  .badge-warning {
+    @apply badge bg-yellow-100 text-yellow-800;
+  }
+
+  .badge-danger {
+    @apply badge bg-red-100 text-red-800;
+  }
+
+  .spinner {
+    @apply inline-block animate-spin;
+  }
+
+  .skeleton {
+    @apply bg-gray-200 rounded animate-pulse;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Code editor styles */
+.editor-container {
+  @apply flex flex-col gap-4 h-full;
+}
+
+.editor-toolbar {
+  @apply flex gap-2 p-3 bg-gray-50 border-b border-gray-200 flex-wrap;
+}
+
+.editor-main {
+  @apply flex gap-4 flex-1 min-h-0;
+}
+
+.editor-code {
+  @apply flex-1 flex flex-col min-w-0 bg-white rounded-lg border border-gray-200;
+}
+
+.editor-code textarea {
+  @apply flex-1 p-4 font-mono text-sm resize-none focus:outline-none;
+  font-family: 'Monaco', 'Menlo', 'Courier New', monospace;
+  tab-size: 2;
+  -moz-tab-size: 2;
+}
+
+.editor-preview {
+  @apply flex-1 flex flex-col min-w-0 bg-white rounded-lg border border-gray-200 overflow-hidden;
+}
+
+.editor-preview iframe {
+  @apply w-full h-full border-0;
+}
+
+.editor-preview .preview-content {
+  @apply w-full h-full p-4 overflow-auto bg-white;
+}
+
+/* Site templates */
+.template-grid {
+  @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4;
+}
+
+.template-card {
+  @apply card cursor-pointer transition-transform hover:scale-105 overflow-hidden;
+}
+
+.template-preview {
+  @apply w-full h-32 bg-gray-100 flex items-center justify-center text-gray-500;
+}
+
+/* Dashboard */
+.dashboard-header {
+  @apply bg-white border-b border-gray-200 sticky top-0 z-10;
+}
+
+.dashboard-sidebar {
+  @apply w-64 bg-white border-r border-gray-200 flex flex-col;
+}
+
+.sidebar-item {
+  @apply px-4 py-3 text-gray-700 hover:bg-gray-50 transition-colors cursor-pointer flex items-center gap-3;
+}
+
+.sidebar-item.active {
+  @apply bg-primary-50 text-primary-700 border-r-4 border-primary-600;
+}
+
+/* File upload */
+.upload-zone {
+  @apply border-2 border-dashed border-gray-300 rounded-lg p-8 text-center cursor-pointer hover:border-primary-500 transition-colors;
+}
+
+.upload-zone.dragging {
+  @apply border-primary-500 bg-primary-50;
+}
+
+/* Modal */
+.modal-overlay {
+  @apply fixed inset-0 bg-black/50 flex items-center justify-center z-50;
+}
+
+.modal {
+  @apply bg-white rounded-xl shadow-xl max-w-2xl w-full mx-4 max-h-[90vh] overflow-y-auto;
+}
+
+/* Toast notifications */
+.toast-container {
+  @apply fixed bottom-4 right-4 z-50 flex flex-col gap-3;
+}
+
+.toast {
+  @apply rounded-lg p-4 shadow-lg text-white min-w-80 animate-slide-up;
+}
+
+.toast-success {
+  @apply toast bg-green-600;
+}
+
+.toast-error {
+  @apply toast bg-red-600;
+}
+
+.toast-info {
+  @apply toast bg-blue-600;
+}
+
+.toast-warning {
+  @apply toast bg-yellow-600;
+}
